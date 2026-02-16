@@ -188,7 +188,7 @@ export default function CoachesPage() {
 
       <section className="py-16 px-4">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-8 text-[#2D3748]">Ready to Start Learning?</h2>
+          <h2 className="text-2xl md:text-4xl font-bold mb-8 text-[#2D3748]">Ready to Start Learning?</h2>
           <p className="text-xl text-gray-600 mb-8 leading-relaxed">
             Book a trial session with any of our expert coaches and begin your journey to chess mastery today!
           </p>

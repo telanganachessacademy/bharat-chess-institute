@@ -21,8 +21,10 @@ import {
   Clock,
   Send,
   CheckCircle,
+  MessageSquare,
+  Globe,
+  HelpCircle,
 } from "lucide-react";
-import Link from "next/link";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -43,15 +45,13 @@ export default function ContactPage() {
     "Tournament Registration",
     "Workshop Booking",
     "Partnership Inquiry",
-    "Media & Press",
-    "Other",
   ];
 
   const faqs = [
-    { question: "What age groups do you accept?", answer: "We welcome all ages from 4 and up." },
-    { question: "Do you offer trial classes?", answer: "Yes, free trial classes available." },
-    { question: "What are your class timings?", answer: "Classes scheduled morning, afternoon, evening daily." },
-    { question: "Do you provide online coaching?", answer: "Yes, with interactive tools and personalized sessions." },
+    { question: "What age groups do you accept?", answer: "We welcome all aspiring players from age 4 and above, with specialized curriculum for different maturity levels." },
+    { question: "Do you offer trial classes?", answer: "Yes, we provide a free 30-minute assessment and trial session for all new students." },
+    { question: "What are your class timings?", answer: "We offer flexible batches including early mornings, afternoons, and late evenings to accommodate school and work schedules." },
+    { question: "Do you provide online coaching?", answer: "Absolutely. Our online portal uses professional FIDE-certified tools for an interactive board experience." },
   ];
 
   const handleInputChange = (field: string, value: string) => {
@@ -63,25 +63,13 @@ export default function ContactPage() {
     try {
       const response = await fetch("https://formspree.io/f/xldwygeq", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(formData),
       });
       if (response.ok) {
         setIsSubmitted(true);
-        setFormData({
-          name: "",
-          email: "",
-          phone: "",
-          subject: "",
-          message: "",
-          inquiryType: "",
-        });
-        setTimeout(() => setIsSubmitted(false), 3000);
-      } else {
-        alert("Error sending message.");
+        setFormData({ name: "", email: "", phone: "", subject: "", message: "", inquiryType: "" });
+        setTimeout(() => setIsSubmitted(false), 5000);
       }
     } catch (error) {
       alert("Error sending message.");
@@ -89,214 +77,156 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#EDF2F7] to-[#E9D8FD]">
-      <section className="pt-16 sm:pt-24 md:pt-32 pb-8 sm:pb-12 md:pb-16 px-4">
-        <div className="max-w-6xl mx-auto text-center">
-          <Badge className="mb-3 sm:mb-4 md:mb-6 bg-gradient-to-r from-[#2B6CB0] to-[#9F7AEA] text-white px-2 sm:px-3 py-1 sm:py-2 text-sm sm:text-base">
-            Get In Touch
-          </Badge>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-4xl font-bold mb-3 sm:mb-4 md:mb-6 bg-gradient-to-r from-[#2B6CB0] to-[#9F7AEA] bg-clip-text text-transparent">
-            Contact Us
+    <div className="min-h-screen bg-white">
+      {/* Hero Section */}
+      <section className="relative pt-32 pb-16 bg-slate-50 overflow-hidden">
+        <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none" 
+             style={{ backgroundImage: `radial-gradient(#2B6CB0 1px, transparent 1px)`, backgroundSize: '40px 40px' }} />
+        
+        <div className="max-w-4xl mx-auto px-6 relative z-10 text-center">
+          <div className="inline-flex items-center gap-2 bg-blue-50 px-4 py-1.5 rounded-full mb-6">
+            <Globe className="w-3.5 h-3.5 text-blue-600" />
+            <span className="text-[11px] font-bold text-blue-700 uppercase tracking-widest">Connect With Us</span>
+          </div>
+          <h1 className="text-2xl md:text-4xl font-black text-slate-900 tracking-tight mb-6">
+            Contact our <span className="text-blue-600">Institute</span>
           </h1>
-          <p className="text-base sm:text-lg md:text-lg text-gray-700 max-w-3xl mx-auto leading-relaxed">
-            Ready to start your chess journey? We're here to help every step of the way.
+          <p className="text-slate-500 text-lg font-medium leading-relaxed">
+            Ready to start your chess journey? Our administrative team is here to guide you through enrollment and scheduling.
           </p>
         </div>
       </section>
 
+      {/* Main Contact Area */}
+      <section className="py-20 px-6">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16">
+          
+          {/* Left Side: Contact Info */}
+          <div className="lg:col-span-5 space-y-8">
+            <div>
+              <h2 className="text-3xl font-black text-slate-900 mb-6 tracking-tight">How to Reach Us</h2>
+              <p className="text-slate-500 font-medium mb-10">Visit our campus or connect via digital channels for immediate assistance.</p>
+            </div>
 
-
-      {/* Contact Form */}
-      <section className="py-8 sm:py-12 md:py-16 px-4">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-1 gap-4 sm:gap-6 md:gap-12">
-          <Card className="shadow-xl rounded">
-            <CardContent className="p-2 sm:p-4">
-              <h2 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4 md:mb-6 text-gray-800">Send a Message</h2>
-              {isSubmitted ? (
-                <div className="text-center py-6 sm:py-8">
-                  <CheckCircle className="mx-auto w-12 sm:w-16 h-12 sm:h-16 mb-2 sm:mb-3 text-green-500" />
-                  <h3 className="text-xl sm:text-2xl font-bold mb-1 sm:mb-2 text-green-600">Message Sent!</h3>
-                  <p className="text-gray-600 text-sm sm:text-base">Thank you for contacting us. We'll get back to you shortly.</p>
+            <div className="grid gap-4">
+              {[
+                { icon: MapPin, title: "Campus Location", detail: "Road No 2, Alkapuri, Kothapet, Hyderabad", color: "blue" },
+                { icon: Phone, title: "Call/WhatsApp", detail: "+91-9864646481", color: "emerald" },
+                { icon: Mail, title: "Official Email", detail: "bharatchessinstitute@gmail.com", color: "purple" },
+                { icon: Clock, title: "Institute Hours", detail: "Mon-Sun: 10 AM to 8 PM", color: "amber" },
+              ].map((item, i) => (
+                <div key={i} className="flex items-center gap-5 p-5 rounded-[1.5rem] border border-slate-100 bg-white hover:shadow-xl hover:shadow-slate-100 transition-all group">
+                  <div className={`w-12 h-12 rounded-xl bg-slate-50 flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                    <item.icon className="w-5 h-5 text-slate-400" />
+                  </div>
+                  <div>
+                    <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">{item.title}</h4>
+                    <p className="text-sm font-bold text-slate-900 tracking-tight">{item.detail}</p>
+                  </div>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
-                    <div>
-                      <Label htmlFor="name" className="block text-gray-700 font-semibold mb-1 sm:mb-2 text-sm sm:text-base">Full Name *</Label>
-                      <Input
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={e => handleInputChange("name", e.target.value)}
-                        required
-                        className="text-sm sm:text-base"
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="email" className="block text-gray-700 font-semibold mb-1 sm:mb-2 text-sm sm:text-base">Email *</Label>
-                      <Input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={e => handleInputChange("email", e.target.value)}
-                        required
-                        className="text-sm sm:text-base"
-                      />
-                    </div>
-                  </div>
+              ))}
+            </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
-                    <div>
-                      <Label htmlFor="phone" className="block text-gray-700 font-semibold mb-1 sm:mb-2 text-sm sm:text-base">Phone</Label>
-                      <Input
-                        id="phone"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={e => handleInputChange("phone", e.target.value)}
-                        className="text-sm sm:text-base"
-                      />
-                    </div>
-                    <div>
-                      <Label className="block text-gray-700 font-semibold mb-1 sm:mb-2 text-sm sm:text-base">Inquiry Type *</Label>
-                      <Select
-                        value={formData.inquiryType}
-                        onValueChange={value => handleInputChange("inquiryType", value)}
-                      >
-                        <SelectTrigger className="w-full text-sm sm:text-base">
-                          <SelectValue placeholder="Select Inquiry Type" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {inquiryTypes.map((type, i) => (
-                            <SelectItem key={i} value={type} className="text-sm sm:text-base">
-                              {type}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
-
-                  <div>
-                    <Label htmlFor="subject" className="block text-gray-700 font-semibold mb-1 sm:mb-2 text-sm sm:text-base">Subject *</Label>
-                    <Input
-                      id="subject"
-                      name="subject"
-                      value={formData.subject}
-                      onChange={e => handleInputChange("subject", e.target.value)}
-                      required
-                      className="text-sm sm:text-base"
-                    />
-                  </div>
-
-                  <div>
-                    <Label htmlFor="message" className="block text-gray-700 font-semibold mb-1 sm:mb-2 text-sm sm:text-base">Message *</Label>
-                    <Textarea
-                      id="message"
-                      name="message"
-                      value={formData.message}
-                      onChange={e => handleInputChange("message", e.target.value)}
-                      rows={4}
-                      required
-                      className="text-sm sm:text-base"
-                    />
-                  </div>
-
-                  <Button
-                    type="submit"
-                    className="w-full py-2 sm:py-3 md:py-4 text-sm sm:text-base md:text-lg bg-gradient-to-r from-[#2B6CB0] to-[#9F7AEA] hover:from-[#265b94] hover:to-[#9672c8] text-white"
-                  >
-                    Send Message <Send className="inline ml-1 sm:ml-2 w-4 sm:w-5 h-4 sm:h-5" />
-                  </Button>
-                </form>
-              )}
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-            <section className="py-8 sm:py-12 md:py-16 px-4 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 sm:mb-8 md:mb-12 text-center bg-gradient-to-r from-[#2B6CB0] to-[#9F7AEA] bg-clip-text text-transparent">
-            How to Reach Us
-          </h2>
-
-          {/* Contact Info Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8 mb-12">
-            {[
-              {
-                icon: MapPin,
-                title: "Visit Us",
-                details: [
-                  "11-13-75 Road No 2, Alkapuri, Kothapet, Hyderabad-500035, Above Pragathi Model School",
-                ],
-                color: "from-[#2B6CB0] to-[#9F7AEA]",
-              },
-              {
-                icon: Phone,
-                title: "Call Us",
-                details: ["Office: +91-9864646481", "WhatsApp: +91-9864646481"],
-                color: "from-[#48BB78] to-[#38A169]",
-              },
-              {
-                icon: Mail,
-                title: "Email",
-                details: ["bharatchessacademy@gmail.com"],
-                color: "from-[#9F7AEA] to-[#D53F8C]",
-              },
-              {
-                icon: Clock,
-                title: "Hours",
-                details: ["Mon-Sun: 10 AM to 8 PM"],
-                color: "from-[#ED8936] to-[#DD6B20]",
-              },
-            ].map(({ icon: Icon, title, details, color }, idx) => (
-              <Card key={idx} className="shadow-lg rounded overflow-hidden">
-                <div className={`h-1 bg-gradient-to-r ${color}`}></div>
-                <CardContent className="p-2 sm:p-4 text-center">
-                  <div
-                    className={`w-12 sm:w-16 h-12 sm:h-16 mx-auto mb-2 sm:mb-4 rounded-full flex items-center justify-center bg-gradient-to-r ${color}`}
-                  >
-                    <Icon className="text-white w-6 sm:w-8 h-6 sm:h-8" />
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-semibold mb-1 sm:mb-2 text-gray-800">{title}</h3>
-                  {details.map((d, i) => (
-                    <p key={i} className="text-gray-600 text-xs sm:text-sm">
-                      {d}
-                    </p>
-                  ))}
-                </CardContent>
-              </Card>
-            ))}
+            {/* Google Map Frame */}
+            <div className="relative aspect-video rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white">
+              <iframe
+                title="Location Map"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.8902674607427!2d78.50310917499912!3d17.322055904365462!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9992786f1711%3A0xc2a03126f2eff5c4!2s11-13-75%20Road%20No%202%2C%20Alkapuri%2C%20Kothapet%2C%20Hyderabad%2C%20Telangana%20500035!5e0!3m2!1sen!2sin!4v1694871600000!5m2!1sen!2sin"
+                className="w-full h-full grayscale-[0.2] contrast-[1.1]"
+                loading="lazy"
+              />
+            </div>
           </div>
 
-          {/* Embedded Google Map: KEEP EXACT DIMENSIONS & PLACEMENT */}
-          <div className="w-full h-80 md:h-96 rounded-lg overflow-hidden shadow-lg">
-            <iframe
-              title="Bharat Chess Academy Location"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.8902674607427!2d78.50310917499912!3d17.322055904365462!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9992786f1711%3A0xc2a03126f2eff5c4!2s11-13-75%20Road%20No%202%2C%20Alkapuri%2C%20Kothapet%2C%20Hyderabad%2C%20Telangana%20500035!5e0!3m2!1sen!2sin!4v1694871600000!5m2!1sen!2sin"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            ></iframe>
-          </div>
-        </div>
-      </section>
+          {/* Right Side: Form */}
+          <div className="lg:col-span-7">
+            <Card className="rounded-[2.5rem] border-slate-100 shadow-[0_20px_60px_rgba(0,0,0,0.05)] overflow-hidden">
+              <div className="h-2 bg-blue-600" />
+              <CardContent className="p-8 md:p-12">
+                {isSubmitted ? (
+                  <div className="text-center py-20">
+                    <div className="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                      <CheckCircle className="w-10 h-10 text-emerald-600" />
+                    </div>
+                    <h3 className="text-2xl font-black text-slate-900 mb-2">Message Received!</h3>
+                    <p className="text-slate-500">One of our coaches will contact you within 24 hours.</p>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div className="space-y-2">
+                        <Label className="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">Full Name</Label>
+                        <Input required value={formData.name} onChange={e => handleInputChange("name", e.target.value)} 
+                               className="h-12 bg-slate-50 border-transparent rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-100 transition-all" />
+                      </div>
+                      <div className="space-y-2">
+                        <Label className="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">Email Address</Label>
+                        <Input required type="email" value={formData.email} onChange={e => handleInputChange("email", e.target.value)} 
+                               className="h-12 bg-slate-50 border-transparent rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-100 transition-all" />
+                      </div>
+                    </div>
 
-      <section className="bg-white py-8 sm:py-12 md:py-16">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6 md:mb-8 text-gray-800">Frequently Asked Questions</h2>
-          {faqs.map((faq, i) => (
-            <Card key={i} className="border border-gray-300 mb-2 sm:mb-3 md:mb-4">
-              <CardContent className="p-2 sm:p-4">
-                <h3 className="font-semibold text-base sm:text-lg mb-1 sm:mb-2">{faq.question}</h3>
-                <p className="text-gray-600 text-sm sm:text-base">{faq.answer}</p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div className="space-y-2">
+                        <Label className="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">Phone Number</Label>
+                        <Input value={formData.phone} onChange={e => handleInputChange("phone", e.target.value)} 
+                               className="h-12 bg-slate-50 border-transparent rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-100 transition-all" />
+                      </div>
+                      <div className="space-y-2">
+                        <Label className="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">Inquiry Type</Label>
+                        <Select onValueChange={v => handleInputChange("inquiryType", v)}>
+                          <SelectTrigger className="h-12 bg-slate-50 border-transparent rounded-xl">
+                            <SelectValue placeholder="Select Category" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {inquiryTypes.map(t => <SelectItem key={t} value={t}>{t}</SelectItem>)}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label className="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">Your Message</Label>
+                      <Textarea required rows={5} value={formData.message} onChange={e => handleInputChange("message", e.target.value)} 
+                                className="bg-slate-50 border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-blue-100 transition-all p-4" />
+                    </div>
+
+                    <Button type="submit" className="w-full h-14 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-100 transition-all flex items-center gap-2">
+                      Submit Application <Send className="w-4 h-4" />
+                    </Button>
+                  </form>
+                )}
               </CardContent>
             </Card>
-          ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-24 bg-slate-50">
+        <div className="max-w-4xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 bg-blue-100/50 px-4 py-1.5 rounded-full mb-4">
+              <HelpCircle className="w-4 h-4 text-blue-600" />
+              <span className="text-[11px] font-bold text-blue-700 uppercase tracking-widest">Support Center</span>
+            </div>
+            <h2 className="text-3xl font-black text-slate-900 tracking-tight">Frequently Asked Questions</h2>
+          </div>
+
+          <div className="space-y-4">
+            {faqs.map((faq, i) => (
+              <div key={i} className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+                <div className="flex gap-4">
+                  <span className="font-black text-blue-600">Q.</span>
+                  <h3 className="font-bold text-slate-900 mb-2">{faq.question}</h3>
+                </div>
+                <div className="flex gap-4 mt-2 pl-2">
+                  <span className="font-black text-slate-300">A.</span>
+                  <p className="text-slate-500 font-medium leading-relaxed">{faq.answer}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </div>

@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import Image from "next/image";
 import {
   Phone,
   Mail,
@@ -7,67 +10,79 @@ import {
   Twitter,
   Instagram,
   Youtube,
+  ExternalLink,
+  ChevronRight,
 } from "lucide-react";
 
 export function Footer() {
   const socialLinks = [
     { icon: Facebook, href: "https://www.facebook.com/telanganachessacademy", label: "Facebook" },
-    { icon: Twitter, href: "#", label: "Twitter" },
     { icon: Instagram, href: "#", label: "Instagram" },
     { icon: Youtube, href: "#", label: "YouTube" },
+    { icon: Twitter, href: "#", label: "Twitter" },
   ];
 
   const quickLinks = [
     { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Courses", href: "/courses" },
-    { name: "Coaches", href: "/coaches" },
+    { name: "Our Courses", href: "/courses" },
+    { name: "Meet Coaches", href: "/coaches" },
     { name: "Events", href: "/events" },
-    { name: "Contact", href: "/contact" },
+    { name: "Contact Us", href: "/contact" },
+    { name: "Online Portal", href: "https://app.chesslang.com/app" },
+  ];
+
+  const networkLinks = [
+    { name: "Telangana Chess Academy", href: "https://telanganachessacademy.com/" },
+    { name: "Telangana Chess School", href: "https://www.telanganachessschool.com" },
+    { name: "Bharat Chess Academy", href: "https://www.bharatchessacademy.com" },
+    { name: "Bharat Chess Institute", href: "http://www.bharatchessinstitute.com" },
+    { name: "Hyderabad Chess Institute", href: "https://www.hyderabadchessinstitute.com" },
   ];
 
   return (
-    <footer className="bg-[#2B6CB0] text-white">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Academy Info */}
-          <div>
-            <div className="flex items-center space-x-3 mb-6">
-              <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-lg">♔</span>
+    <footer className="bg-slate-950 text-slate-400 pt-24 pb-12">
+      <div className="container mx-auto px-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-20">
+          
+          {/* Column 1: Brand Identity */}
+          <div className="space-y-8">
+            <Link href="/" className="flex items-center gap-3">
+              <div className="relative w-10 h-10 bg-white rounded-xl flex items-center justify-center p-1">
+                 <Image src="/logo.ico" alt="Logo" width={32} height={32} />
               </div>
-              <div>
-                <h3 className="font-bold text-lg">Bharat chess academy</h3>
-                <p className="text-white/80 text-xs">Professional Chess Training</p>
-              </div>
-            </div>
-            <p className="text-white/90 text-sm mb-6">
-              Dedicated to providing quality chess education and developing strong foundations for future success in chess.
+              <span className="text-xl font-black text-white tracking-tight whitespace-nowrap">
+                Bharat Chess <span className="text-blue-500">Institute</span>
+              </span>
+            </Link>
+            <p className="text-sm leading-relaxed text-slate-500 font-medium">
+              A premier FIDE-certified institution dedicated to nurturing the next generation of strategic thinkers and international chess champions.
             </p>
-            <div className="flex space-x-4">
+            <div className="flex gap-3">
               {socialLinks.map((social, index) => (
                 <a
                   key={index}
                   href={social.href}
-                  className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center hover:bg-white/40 transition-colors"
+                  target="_blank"
+                  className="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-all duration-300"
                   aria-label={social.label}
                 >
-                  <social.icon className="w-5 h-5 text-white" />
+                  <social.icon className="w-4 h-4" />
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="font-semibold text-white mb-6">Quick Links</h4>
-            <ul className="space-y-3">
+          {/* Column 2: Navigation */}
+          <div className="lg:pl-12">
+            <h4 className="text-[11px] font-black text-white uppercase tracking-[0.2em] mb-8">Resources</h4>
+            <ul className="space-y-4">
               {quickLinks.map((link, index) => (
                 <li key={index}>
                   <Link
                     href={link.href}
-                    className="text-white/80 hover:text-white transition-colors text-sm"
+                    className="group flex items-center gap-2 text-sm font-bold hover:text-blue-500 transition-colors"
                   >
+                    <ChevronRight className="w-3 h-3 text-slate-700 group-hover:text-blue-500" />
                     {link.name}
                   </Link>
                 </li>
@@ -75,102 +90,93 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact Info */}
+          {/* Column 3: Institutional Network */}
           <div>
-            <h4 className="font-semibold text-white mb-6">Contact Info</h4>
-            <div className="space-y-4">
-              <div className="flex items-start space-x-3">
-                <Phone className="w-5 h-5 text-white/80 mt-0.5" />
-                <div>
-                  <p className="text-white text-sm">+91 9864646481</p>
-                  <p className="text-white/70 text-xs">Mon - Sun, 10:00 AM - 8:00 PM</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <Mail className="w-5 h-5 text-white/80 mt-0.5" />
-                <div>
-                  <p className="text-white text-sm">bharatchessacademy@gmail.com</p>
-                  <p className="text-white/70 text-xs">We'll respond within 24 hours</p>
-                </div>
-              </div>
-              <div className="flex items-start space-x-3">
-                <MapPin className="w-5 h-5 text-white/80 mt-0.5" />
-                <div>
-                  <p className="text-white text-sm">Hyderabad, Telangana</p>
-                  <p className="text-white/70 text-xs">India</p>
-                </div>
-              </div>
-            </div>
+            <h4 className="text-[11px] font-black text-white uppercase tracking-[0.2em] mb-8">Our Network</h4>
+            <ul className="space-y-5">
+              {networkLinks.map((link, index) => (
+                <li key={index}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    className="group flex flex-col gap-1"
+                  >
+                    <span className="text-sm font-bold text-slate-300 group-hover:text-blue-500 transition-colors">
+                      {link.name}
+                    </span>
+                    <span className="text-[10px] font-medium text-slate-600 flex items-center gap-1 group-hover:text-slate-400">
+                      Visit Domain <ExternalLink className="w-2.5 h-2.5" />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Academy Links */}
-          <div>
-            <h4 className="font-semibold text-white mb-6">Academy Links</h4>
-            <div className="space-y-3">
-              <div>
-                <h5 className="text-white text-sm font-medium">Telangana Chess Academy </h5>
-                <a
-                  href="https://telanganachessacademy.com/"
-                  className="text-white/70 text-xs hover:text-white transition-colors"
-                >
-                  www.telanganachessacademy.com
-                </a>
+          {/* Column 4: Contact & Support */}
+          <div className="bg-slate-900/50 p-8 rounded-[2rem] border border-slate-900">
+            <h4 className="text-[11px] font-black text-white uppercase tracking-[0.2em] mb-8">Support Center</h4>
+            <div className="space-y-6">
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center shrink-0">
+                   <Phone className="w-4 h-4 text-blue-500" />
+                </div>
+                <div>
+                  <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest mb-1">Direct Line</p>
+                  <p className="text-sm font-bold text-white tracking-tight">+91 9864646481</p>
+                </div>
               </div>
-              <div>
-                <h5 className="text-white text-sm font-medium">Telangana Chess school</h5>
-                <a
-                  href="https://www.telanganachessschool.com"
-                  className="text-white/70 text-xs hover:text-white transition-colors"
-                >
-                  www.telanganachessschool.com
-                </a>
+              
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center shrink-0">
+                   <Mail className="w-4 h-4 text-blue-500" />
+                </div>
+                <div>
+                  <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest mb-1">Email Inquiry</p>
+                  <p className="text-sm font-bold text-white tracking-tight break-all">info@bharatchess.com</p>
+                </div>
               </div>
-              <div>
-                <h5 className="text-white text-sm font-medium">Bharat chess academy</h5>
-                <a
-                  href="https://www.bharatchessacademy.com"
-                  className="text-white/70 text-xs hover:text-white transition-colors"
-                >
-                  www.bharatchessacademy.com
-                </a>
-              </div>
-              <div>
-                <h5 className="text-white text-sm font-medium">Bharat chess institute</h5>
-                <a
-                  href="http://www.bharatchessinstitute.com"
-                  className="text-white/70 text-xs hover:text-white transition-colors"
-                >
-                  www.bharatchessinstitute.com
-                </a>
-              </div>
-              <div>
-                <h5 className="text-white text-sm font-medium">Hyderabad Chess Institute</h5>
-                <a
-                  href="https://www.hyderabadchessinstitute.com"
-                  className="text-white/70 text-xs hover:text-white transition-colors"
-                >
-                  www.hyderabadchessinstitute.com
-                </a>
+
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center shrink-0">
+                   <MapPin className="w-4 h-4 text-blue-500" />
+                </div>
+                <div>
+                  <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest mb-1">Campus</p>
+                  <p className="text-sm font-bold text-white tracking-tight leading-relaxed">
+                    Kothapet, Hyderabad <br />
+                    Telangana, India
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-white/30 mt-12 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="text-white/70 text-sm">© 2024 Bharat chess academy. All rights reserved.</p>
-            <div className="flex space-x-6 mt-4 md:mt-0">
+        {/* Bottom Bar */}
+        <div className="pt-12 border-t border-slate-900">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+            <p className="text-[11px] font-bold text-slate-600 uppercase tracking-[0.2em]">
+              © {new Date().getFullYear()} Bharat Chess Institute. All Rights Reserved.
+            </p>
+            <div className="flex gap-8">
               <Link
                 href="/terms"
-                className="text-white/70 hover:text-white text-sm transition-colors"
+                className="text-[11px] font-black text-slate-500 hover:text-white uppercase tracking-widest transition-colors"
               >
-                Terms & Conditions
+                Terms
               </Link>
               <Link
-                href="/contact"
-                className="text-white/70 hover:text-white text-sm transition-colors"
+                href="/privacy"
+                className="text-[11px] font-black text-slate-500 hover:text-white uppercase tracking-widest transition-colors"
               >
-                Privacy Policy
+                Privacy
+              </Link>
+              <Link
+                href="/sitemap"
+                className="text-[11px] font-black text-slate-500 hover:text-white uppercase tracking-widest transition-colors"
+              >
+                Sitemap
               </Link>
             </div>
           </div>

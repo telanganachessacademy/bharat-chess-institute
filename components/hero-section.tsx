@@ -11,6 +11,7 @@ import {
   BellIcon,
   ChevronRight,
   Crown,
+  CheckCircle2,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -69,115 +70,114 @@ export function HeroSection() {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImageIndex((prev) => (prev + 1) % images.length);
-    }, 4000);
+    }, 5000);
     return () => clearInterval(interval);
   }, [images.length]);
 
   return (
     <section
       id="home"
-      className="relative min-h-screen pt-29 flex items-center justify-center overflow-hidden bg-background sm:pt-25 md:pt-24 lg:pt-28"
-      style={{
-        background:
-          "linear-gradient(135deg, #F5F7FA 0%, #E2E8F0 60%, #2B6CB0 90%, #9F7AEA 10%)",
-      }}
+      className="relative min-h-screen pt-20 flex items-center overflow-hidden bg-slate-50"
     >
-      {/* Decorative Blobs */}
-      <div className="absolute top-8 right-8 w-24 h-24 bg-[#2B6CB0] rounded-full opacity-20 animate-pulse-slow"></div>
-      <div className="absolute top-32 left-12 w-20 h-20 bg-[#9F7AEA] rounded-full opacity-15 animate-pulse-slow" style={{ animationDelay: "0.8s" }}></div>
+      {/* Subtle Background Pattern */}
+      <div className="absolute inset-0 z-0 opacity-[0.03]" 
+           style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2v-4h4v-2H6zM36 4V0h-2v4h-4v2h4v4h2v-4h4v-2h-4z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")` }} 
+      />
 
-      <div className="container max-w-7xl mx-auto px-6 lg:px-16 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div className="container max-w-7xl mx-auto px-6 lg:px-12 relative z-10 py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
           {/* LEFT COLUMN */}
-          <div className="text-center lg:text-left space-y-10">
+          <div className="space-y-8 animate-in fade-in slide-in-from-left duration-1000">
             
-            {/* STYLIZED TITLE */}
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 bg-white/80 px-4 py-2 rounded-full border border-emerald-200 animate-bounce-slow shadow-sm">
-                <Crown className="w-4 h-4 text-emerald-600" />
-                <span className="text-xs font-bold text-emerald-600 uppercase tracking-widest">Whatsapp +91 98 64 64 64 81</span>
+              <div className="inline-flex items-center gap-2 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-100 shadow-sm">
+                <Crown className="w-3.5 h-3.5 text-emerald-600" />
+                <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-[0.15em]">Whatsapp +91 98 64 64 64 81</span>
               </div>
-              <h1 className="text-2xl md:text-3xl font-black tracking-tighter text-slate-900 leading-none">
-                BHARAT CHESS {" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#38A169] to-[#2B6CB0] animate-gradient">ACADEMY</span>
+              
+              <h1 className="text-xl md:text-5xl lg:text-3xl font-black tracking-tighter text-slate-900 leading-[1.1] whitespace-nowrap">
+                Bharat Chess <span className="text-blue-600">Institute</span>
               </h1>
+              
             </div>
 
-            {/* PRIMARY CTA BUTTONS */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+            {/* PRIMARY CTA BUTTONS - COLORS KEPT SAME */}
+            <div className="flex flex-col sm:flex-row gap-4">
               <Button
                 asChild
                 size="lg"
                 variant="outline"
-                className="border-2 border-[#38A169] text-[#38A169] hover:bg-[#38A169] hover:text-white font-bold h-16 px-8 rounded-2xl shadow-xl transition-all duration-300 text-lg group bg-white/50"
+                className="border-2 border-[#38A169] text-[#38A169] hover:bg-[#38A169] hover:text-white font-bold h-14 px-8 rounded-xl shadow-lg shadow-emerald-100 transition-all duration-300 group bg-white"
               >
                 <Link href="https://www.telanganachessacademy.com/events" target="_blank">
-                  <Trophy className="w-6 h-6 mr-2" />
-                  Events&Tournaments
-                  <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  <Trophy className="w-5 h-5 mr-2" />
+                  Events & Tournaments
+                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </Button>
 
               <Button
                 asChild
                 size="lg"
-                className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 hover:opacity-90 text-white font-bold h-16 px-8 rounded-2xl shadow-2xl transition-all duration-300 text-lg group animate-pulse-glow"
+                className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 hover:opacity-90 text-white font-bold h-14 px-8 rounded-xl shadow-xl shadow-purple-200 transition-all duration-300 group"
               >
                 <Link href="https://svc-ui-7.netlify.app/login" target="_blank">
-                  <Users className="w-6 h-6 mr-2" />
+                  <Users className="w-5 h-5 mr-2" />
                   ONLINE COACHING
-                  <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </Button>
             </div>
 
-            {/* QUICK MEETING GRID - DIFFERENT COLORS */}
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-3 max-w-2xl mx-auto lg:mx-0">
-              {meetingLinks.map((link, idx) => (
-                <a 
-                  key={idx} 
-                  href={link.href} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="block group"
-                >
-                  <div className={`relative overflow-hidden bg-gradient-to-br ${link.bg} p-4 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 active:scale-95 flex items-center gap-2 text-white`}>
-                    <div className="absolute inset-0 bg-white/10 group-hover:bg-transparent transition-colors" />
-                    <link.icon className="w-4 h-4 relative z-10" />
-                    <span className="font-bold text-[10px] sm:text-xs uppercase tracking-wider relative z-10">
-                      {link.label}
-                    </span>
-                  </div>
-                </a>
-              ))}
+            {/* QUICK MEETING GRID - COLORS KEPT SAME */}
+            <div className="space-y-3">
+              <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                <div className="h-[1px] w-8 bg-slate-200" /> Quick Access Portals
+              </h3>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                {meetingLinks.map((link, idx) => (
+                  <a 
+                    key={idx} 
+                    href={link.href} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="block group"
+                  >
+                    <div className={`relative overflow-hidden bg-gradient-to-br ${link.bg} p-3.5 rounded-xl shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2.5 text-white`}>
+                      <link.icon className="w-3.5 h-3.5" />
+                      <span className="font-bold text-[11px] uppercase tracking-wide">
+                        {link.label}
+                      </span>
+                    </div>
+                  </a>
+                ))}
+              </div>
             </div>
 
-            {/* STATS */}
-            <div className="grid grid-cols-3 gap-4 max-w-xl mx-auto lg:mx-0 pt-4">
-              <div className="bg-white/60 backdrop-blur-md rounded-2xl p-4 text-center border border-white/40 shadow-sm">
-                <div className="text-2xl font-black text-slate-900">120+</div>
-                <div className="text-[10px] uppercase font-bold text-slate-500 tracking-tighter">Events</div>
-              </div>
-              <div className="bg-white/60 backdrop-blur-md rounded-2xl p-4 text-center border border-white/40 shadow-sm">
-                <div className="text-2xl font-black text-slate-900">600+</div>
-                <div className="text-[10px] uppercase font-bold text-slate-500 tracking-tighter">Students</div>
-              </div>
-              <div className="bg-white/60 backdrop-blur-md rounded-2xl p-4 text-center border border-white/40 shadow-sm">
-                <div className="text-2xl font-black text-slate-900">60+</div>
-                <div className="text-[10px] uppercase font-bold text-slate-500 tracking-tighter">Champions</div>
-              </div>
+            {/* STATS - UPDATED LOOK */}
+            <div className="flex items-center gap-8 pt-4">
+              {[
+                { label: "Events", val: "120+" },
+                { label: "Students", val: "600+" },
+                { label: "Champions", val: "60+" }
+              ].map((stat, i) => (
+                <div key={i} className="flex flex-col">
+                  <span className="text-2xl font-black text-slate-900 leading-none">{stat.val}</span>
+                  <span className="text-[10px] font-bold text-blue-600 uppercase tracking-widest mt-1">{stat.label}</span>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* RIGHT COLUMN – Image Carousel */}
-          <div className="relative flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-lg lg:max-w-xl aspect-square rounded-[3rem] overflow-hidden shadow-2xl border-8 border-white/50">
+          {/* RIGHT COLUMN – Modern Carousel */}
+          <div className="relative animate-in fade-in zoom-in duration-1000">
+            <div className="relative w-full aspect-[7/5] rounded-[2rem] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.1)] border-[12px] border-white">
               {images.map((src, index) => (
                 <div
                   key={index}
                   className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-                    index === currentImageIndex ? "opacity-100" : "opacity-0"
+                    index === currentImageIndex ? "opacity-100 scale-100" : "opacity-0 scale-105"
                   }`}
                 >
                   <Image
@@ -187,44 +187,35 @@ export function HeroSection() {
                     className="object-cover"
                     priority={index === 0}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
                 </div>
               ))}
               
-              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
+              {/* Carousel Indicators */}
+              <div className="absolute bottom-6 right-8 flex gap-2">
                 {images.map((_, idx) => (
-                  <div key={idx} className={`h-1.5 rounded-full transition-all ${currentImageIndex === idx ? "w-8 bg-white" : "w-2 bg-white/50"}`} />
+                  <button 
+                    key={idx} 
+                    onClick={() => setCurrentImageIndex(idx)}
+                    className={`h-1.5 rounded-full transition-all ${currentImageIndex === idx ? "w-8 bg-white" : "w-2 bg-white/40"}`} 
+                  />
                 ))}
               </div>
             </div>
+
+            {/* Floating Decorative Element */}
+            <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl hidden md:flex items-center gap-4 border border-slate-100">
+              <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
+                <CheckCircle2 className="w-6 h-6" />
+              </div>
+              <div>
+                <p className="text-sm font-bold text-slate-900">Registered Institute</p>
+                <p className="text-xs text-slate-500">Government Certified</p>
+              </div>
+            </div>
           </div>
+          
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes gradient {
-          0%, 100% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-        }
-        .animate-gradient {
-          background-size: 200% 200%;
-          animation: gradient 4s ease infinite;
-        }
-        @keyframes bounce-custom {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-10px); }
-        }
-        .animate-bounce-slow {
-          animation: bounce-custom 3s ease-in-out infinite;
-        }
-        @keyframes pulse-glow {
-          0%, 100% { box-shadow: 0 10px 30px -5px rgba(139, 92, 246, 0.4); }
-          50% { box-shadow: 0 15px 45px -5px rgba(139, 92, 246, 0.6); }
-        }
-        .animate-pulse-glow {
-          animation: pulse-glow 2s ease-in-out infinite;
-        }
-      `}</style>
     </section>
   );
 }

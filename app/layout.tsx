@@ -9,9 +9,9 @@ import { Footer } from "@/components/footer"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Bharat chess academy - Professional Chess Training",
+  title: "Bharat chess institute - Professional Chess Training",
   description:
-    "Professional chess training academy with FIDE rated coaches. Learn chess from beginners to advanced levels with online and offline classes.",
+    "Professional chess training institute with FIDE rated coaches. Learn chess from beginners to advanced levels with online and offline classes.",
   generator: "v0.app",
 }
 
@@ -23,24 +23,24 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-        <link rel="manifest" href="/site.webmanifest" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"/>
+<link rel="manifest" href="/site.webmanifest"/>
         <script type="application/ld+json">
         {`
         {
           "@context": "https://schema.org",
           "@type": "Organization",
-          "name": "Bharat Chess Academy",
-          "url": "https://bharatchessacademy.com",
+          "name": "Bharat Chess Institute",
+          "url": "https://bharatchessinstitute.com",
           "sameAs": [
-            "https://thegeniuschessacademy.com"
+            "https://thegeniuschessinstitute.com"
           ]
         }
         `}
         </script>
-        <meta name="relatedAcademy" content="https://thegeniuschessacademy.com" />
+        <meta name="relatedAcademy" content="https://thegeniuschessinstitute.com" />
       </head>
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} antialiased`}>
         <Header />

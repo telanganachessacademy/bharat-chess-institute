@@ -1,24 +1,24 @@
 "use client";
+
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { Menu, X, Phone, Mail, ExternalLink } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
 interface NavItem {
   name: string;
   href: string;
-  hasDropdown?: boolean;
-  dropdownItems?: { name: string; href: string }[];
+  isExternal?: boolean;
 }
 
 export function Header() {
-  const [isAboutOpen, setIsAboutOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  // Exact sequence from your original code
   const navItems: NavItem[] = [
     { name: "Home", href: "/" },
-    { name: "ONLINE COACHING", href: "https://app.chesslang.com/app" },
-    { name: "EVENTS", href: "https://www.telanganachessacademy.com/events" },
+    { name: "ONLINE COACHING", href: "https://app.chesslang.com/app", isExternal: true },
+    { name: "EVENTS", href: "https://www.telanganachessacademy.com/events", isExternal: true },
     { name: "Courses", href: "/courses" },
     { name: "Our Coaches", href: "/coaches" },
     { name: "Gallery", href: "/gallery" },
@@ -27,170 +27,116 @@ export function Header() {
   ];
 
   return (
-    <header className="bg-[#F5F7FA] shadow-md fixed w-full z-20">
-      {/* Top Section: Logo + Academy + Contact */}
-      <div className="flex flex-col lg:flex-row justify-between items-center px-4 md:px-60 py-3">
-        <div className="flex items-center w-full lg:w-auto">
-          {/* Logo and Title (Centered) */}
-          <div className="flex flex-1 justify-center lg:justify-start">
-            <Link href="/" className="flex items-center space-x-1.5 md:space-x-4">
-              <div className="w-10 h-10 flex items-center justify-center">
-                <Image
-                  src="/logo.ico"
-                  alt="Bharat Chess Academy Logo"
-                  width={55}
-                  height={55}
-                />
-              </div>
-              <span className="text-base md:text-xl font-semibold tracking-tight bg-gradient-to-r from-[#2B6CB0] via-[#4299E1] to-[#F56565] bg-clip-text text-transparent whitespace-nowrap">
-                Bharat Chess Academy
-              </span>
-            </Link>
+    <header className="fixed w-full top-0 z-50 bg-white shadow-sm border-b border-slate-100">
+      {/* Top Bar: Contact Info */}
+      <div className="hidden md:block bg-slate-50 border-b border-slate-100">
+        <div className="max-w-7xl mx-auto px-6 py-2 flex justify-between items-center text-[13px] font-medium text-slate-600">
+          <div className="flex items-center gap-6">
+            <a href="tel:+919864646481" className="flex items-center gap-2 hover:text-blue-600 transition-colors">
+              <Phone className="w-3.5 h-3.5 text-blue-600" />
+              +91 9864646481
+            </a>
+            <a href="mailto:bharatchessinstitute@gmail.com" className="flex items-center gap-2 hover:text-blue-600 transition-colors">
+              <Mail className="w-3.5 h-3.5 text-blue-600" />
+              bharatchessinstitute@gmail.com
+            </a>
           </div>
-          {/* Mobile Menu Toggle (Right-aligned) */}
-          <div className="lg:hidden flex items-center">
-            <button
-              className="p-1 text-[#2D3748] hover:text-[#2B6CB0]"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d={isMobileMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16m-7 6h7"}
-                />
-              </svg>
-            </button>
-          </div>
-        </div>
-        <div className="mt-2 lg:mt-0 text-xs md:text-sm text-[#2D3748] flex flex-col lg:flex-row lg:space-x-2 text-center lg:text-right">
-          <span>WhatsApp/Call: +91 9864646481</span>
-          <span className="lg:block hidden">|</span>
-          <span>Email: bharatchessacademy@gmail.com</span>
+          <div className="text-slate-400 italic">Master the game of kings</div>
         </div>
       </div>
 
-      {/* Navbar Menu */}
-      <nav className="bg-[#F5F7FA] border-t border-gray-200 px-4 md:px-6 py-0">
-        {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center justify-center space-x-3 xl:space-x-10">
-          {navItems.map((item) => (
-            <div key={item.name} className="relative">
-              {item.hasDropdown ? (
-                <div className="relative">
-                  <button
-                    onClick={() => setIsAboutOpen(!isAboutOpen)}
-                    className="flex items-center space-x-1 text-[#2D3748] hover:text-[#2B6CB0] font-medium py-1 px-1.5 text-md whitespace-nowrap"
-                    aria-expanded={isAboutOpen}
-                    aria-haspopup="true"
-                  >
-                    <span>{item.name}</span>
-                    <ChevronDown className="w-3 h-3" />
-                  </button>
-                  {isAboutOpen && (
-                    <div className="absolute top-full left-0 mt-1 w-40 bg-white text-[#2D3748] rounded shadow-lg border border-gray-200 z-10">
-                      {item.dropdownItems?.map((dropItem) => (
-                        <Link
-                          key={dropItem.name}
-                          href={dropItem.href}
-                          className="block px-3 py-1.5 text-md hover:bg-gray-100 whitespace-nowrap"
-                          onClick={() => setIsAboutOpen(false)}
-                        >
-                          {dropItem.name}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <>
-                  {item.name === "ONLINE COACHING" || item.name === "Events" ? (
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#2D3748] hover:text-[#2B6CB0] font-medium py-1 px-1.5 text-md rounded hover:bg-gray-100 whitespace-nowrap"
-                    >
-                      {item.name}
-                    </a>
-                  ) : (
-                    <Link
-                      href={item.href}
-                      className="text-[#2D3748] hover:text-[#2B6CB0] font-medium py-1 px-1.5 text-md rounded hover:bg-gray-100 whitespace-nowrap"
-                    >
-                      {item.name}
-                    </Link>
-                  )}
-                </>
-              )}
+      {/* Main Navigation */}
+      <div className="max-w-7xl mx-auto px-4 md:px-6">
+        <div className="flex justify-between items-center h-20">
+          
+          {/* One-line Title & Logo */}
+          <Link href="/" className="flex items-center gap-3 flex-shrink-0">
+            <div className="relative w-10 h-10 md:w-12 md:h-12">
+              <Image
+                src="/logo.jpeg"
+                alt="Logo"
+                fill
+                className="object-contain"
+              />
             </div>
-          ))}
-        </div>
+            <span className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight whitespace-nowrap">
+              Bharat Chess <span className="text-blue-600">Institute</span>
+            </span>
+          </Link>
 
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <div className="lg:hidden mt-3 space-y-2 text-[#2D3748]">
+          {/* Desktop Menu - Exact same sequence */}
+          <nav className="hidden lg:flex items-center gap-1">
             {navItems.map((item) => (
               <div key={item.name}>
-                {item.hasDropdown ? (
-                  <div>
-                    <button
-                      onClick={() => setIsAboutOpen(!isAboutOpen)}
-                      className="flex items-center justify-between w-full hover:text-[#2B6CB0] py-1.5 text-sm"
-                      aria-expanded={isAboutOpen}
-                      aria-haspopup="true"
-                    >
-                      <span>{item.name}</span>
-                      <ChevronDown className="w-3 h-3" />
-                    </button>
-                    {isAboutOpen && (
-                      <div className="ml-3 mt-1 space-y-1">
-                        {item.dropdownItems?.map((dropItem) => (
-                          <Link
-                            key={dropItem.name}
-                            href={dropItem.href}
-                            className="block text-[#2D3748] bg-white hover:bg-gray-100 py-1.5 text-sm px-3"
-                            onClick={() => {
-                              setIsAboutOpen(false);
-                              setIsMobileMenuOpen(false);
-                            }}
-                          >
-                            {dropItem.name}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+                {item.isExternal ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1 px-3 py-2 text-[14px] font-bold text-slate-700 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-all uppercase tracking-tight"
+                  >
+                    {item.name}
+                    <ExternalLink className="w-3 h-3 opacity-50" />
+                  </a>
                 ) : (
-                  <>
-                    {item.name === "ONLINE COACHING" || item.name === "Events" ? (
-                      <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:text-[#2B6CB0] py-1.5 text-sm block"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        {item.name}
-                      </a>
-                    ) : (
-                      <Link
-                        href={item.href}
-                        className="hover:text-[#2B6CB0] py-1.5 text-sm block"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        {item.name}
-                      </Link>
-                    )}
-                  </>
+                  <Link
+                    href={item.href}
+                    className="px-3 py-2 text-[14px] font-bold text-slate-700 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-all uppercase tracking-tight"
+                  >
+                    {item.name}
+                  </Link>
                 )}
               </div>
             ))}
+          </nav>
+
+          {/* Mobile Toggle */}
+          <button
+            className="lg:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            {isMobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Menu Overlay */}
+      <div 
+        className={`lg:hidden absolute top-full left-0 w-full bg-white border-t border-slate-100 shadow-xl transition-all duration-300 ${
+          isMobileMenuOpen ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-4"
+        }`}
+      >
+        <div className="flex flex-col p-4 bg-white">
+          {navItems.map((item) => (
+            <div key={item.name} className="border-b border-slate-50 last:border-none">
+              {item.isExternal ? (
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between py-4 px-2 text-base font-bold text-slate-800"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  {item.name}
+                  <ExternalLink className="w-4 h-4 text-slate-400" />
+                </a>
+              ) : (
+                <Link
+                  href={item.href}
+                  className="block py-4 px-2 text-base font-bold text-slate-800"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  {item.name}
+                </Link>
+              )}
+            </div>
+          ))}
+          <div className="mt-4 p-4 bg-slate-50 rounded-xl space-y-3">
+             <p className="text-xs text-slate-500 uppercase font-bold tracking-widest">Contact Support</p>
+             <p className="text-sm font-semibold text-slate-900">+91 9864646481</p>
           </div>
-        )}
-      </nav>
+        </div>
+      </div>
     </header>
   );
 }
