@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import emailjs from "@emailjs/browser"; // Ensure you've run: npm install @emailjs/browser
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -21,9 +22,9 @@ import {
   Clock,
   Send,
   CheckCircle,
-  MessageSquare,
   Globe,
   HelpCircle,
+  Loader2,
 } from "lucide-react";
 
 export default function ContactPage() {
@@ -37,6 +38,7 @@ export default function ContactPage() {
   });
 
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSending, setIsSending] = useState(false);
 
   const inquiryTypes = [
     "General Information",
@@ -60,19 +62,44 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSending(true);
+
+    // FIXED CREDENTIALS
+    const SERVICE_ID = "service_277ip99"; 
+    const TEMPLATE_ID = "template_s9g6lti";
+    const PUBLIC_KEY = "TSfE8gYMWCMjb7G4h";
+
+    // PROTECTING YOUR FIXED STRUCTURE:
+    // We bundle the source info inside the message body so your template variables don't break.
+    const customizedMessage = `
+INQUIRY TYPE: ${formData.inquiryType}
+SITE SOURCE: Bharat Chess Institute
+------------------------------------------
+MESSAGE:
+${formData.message}
+    `;
+
+    const templateParams = {
+      from_name: formData.name,
+      from_email: formData.email,
+      phone: formData.phone,
+      subject: formData.subject,
+      inquiry_type: formData.inquiryType,
+      message: customizedMessage,
+    };
+
     try {
-      const response = await fetch("https://formspree.io/f/xldwygeq", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(formData),
-      });
-      if (response.ok) {
+      const result = await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY);
+      if (result.status === 200) {
         setIsSubmitted(true);
         setFormData({ name: "", email: "", phone: "", subject: "", message: "", inquiryType: "" });
         setTimeout(() => setIsSubmitted(false), 5000);
       }
     } catch (error) {
-      alert("Error sending message.");
+      console.error("EmailJS Error:", error);
+      alert("Error sending message. Please try again later.");
+    } finally {
+      setIsSending(false);
     }
   };
 
@@ -127,7 +154,6 @@ export default function ContactPage() {
               ))}
             </div>
 
-            {/* Google Map Frame */}
             <div className="relative aspect-video rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white">
               <iframe
                 title="Location Map"
@@ -144,7 +170,7 @@ export default function ContactPage() {
               <div className="h-2 bg-blue-600" />
               <CardContent className="p-8 md:p-12">
                 {isSubmitted ? (
-                  <div className="text-center py-20">
+                  <div className="text-center py-20 animate-in fade-in zoom-in duration-500">
                     <div className="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-6">
                       <CheckCircle className="w-10 h-10 text-emerald-600" />
                     </div>
@@ -156,12 +182,12 @@ export default function ContactPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2">
                         <Label className="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">Full Name</Label>
-                        <Input required value={formData.name} onChange={e => handleInputChange("name", e.target.value)} 
+                        <Input required disabled={isSending} value={formData.name} onChange={e => handleInputChange("name", e.target.value)} 
                                className="h-12 bg-slate-50 border-transparent rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-100 transition-all" />
                       </div>
                       <div className="space-y-2">
                         <Label className="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">Email Address</Label>
-                        <Input required type="email" value={formData.email} onChange={e => handleInputChange("email", e.target.value)} 
+                        <Input required disabled={isSending} type="email" value={formData.email} onChange={e => handleInputChange("email", e.target.value)} 
                                className="h-12 bg-slate-50 border-transparent rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-100 transition-all" />
                       </div>
                     </div>
@@ -169,12 +195,12 @@ export default function ContactPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2">
                         <Label className="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">Phone Number</Label>
-                        <Input value={formData.phone} onChange={e => handleInputChange("phone", e.target.value)} 
+                        <Input disabled={isSending} value={formData.phone} onChange={e => handleInputChange("phone", e.target.value)} 
                                className="h-12 bg-slate-50 border-transparent rounded-xl focus:bg-white focus:ring-2 focus:ring-blue-100 transition-all" />
                       </div>
                       <div className="space-y-2">
                         <Label className="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">Inquiry Type</Label>
-                        <Select onValueChange={v => handleInputChange("inquiryType", v)}>
+                        <Select disabled={isSending} onValueChange={v => handleInputChange("inquiryType", v)}>
                           <SelectTrigger className="h-12 bg-slate-50 border-transparent rounded-xl">
                             <SelectValue placeholder="Select Category" />
                           </SelectTrigger>
@@ -187,12 +213,16 @@ export default function ContactPage() {
 
                     <div className="space-y-2">
                       <Label className="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">Your Message</Label>
-                      <Textarea required rows={5} value={formData.message} onChange={e => handleInputChange("message", e.target.value)} 
-                                className="bg-slate-50 border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-blue-100 transition-all p-4" />
+                      <Textarea required disabled={isSending} rows={5} value={formData.message} onChange={e => handleInputChange("message", e.target.value)} 
+                                className="bg-slate-50 border-transparent rounded-2xl focus:bg-white focus:ring-2 focus:ring-blue-100 transition-all p-4 resize-none" />
                     </div>
 
-                    <Button type="submit" className="w-full h-14 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-100 transition-all flex items-center gap-2">
-                      Submit Application <Send className="w-4 h-4" />
+                    <Button disabled={isSending} type="submit" className="w-full h-14 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-100 transition-all flex items-center justify-center gap-2">
+                      {isSending ? (
+                        <><Loader2 className="w-4 h-4 animate-spin" /> Processing...</>
+                      ) : (
+                        <>Submit Application <Send className="w-4 h-4" /></>
+                      )}
                     </Button>
                   </form>
                 )}
@@ -215,7 +245,7 @@ export default function ContactPage() {
 
           <div className="space-y-4">
             {faqs.map((faq, i) => (
-              <div key={i} className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
+              <div key={i} className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm transition-all hover:border-blue-100">
                 <div className="flex gap-4">
                   <span className="font-black text-blue-600">Q.</span>
                   <h3 className="font-bold text-slate-900 mb-2">{faq.question}</h3>
