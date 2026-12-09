@@ -17,7 +17,7 @@ export function Header() {
   // Exact sequence from your original code
   const navItems: NavItem[] = [
     { name: "Home", href: "/" },
-    { name: "ONLINE COACHING", href: "https://app.chesslang.com/app", isExternal: true },
+    { name: "ONLINE COACHING", href: "https://tcsonline.telanganachessschool.com", isExternal: true },
     { name: "EVENTS", href: "https://www.telanganachessacademy.com/events", isExternal: true },
     { name: "Courses", href: "/courses" },
     { name: "Our Coaches", href: "/coaches" },
